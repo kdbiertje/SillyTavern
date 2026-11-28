@@ -89,7 +89,7 @@
             var(--SmartThemeCheckboxTickColorValue));
 
 
-    --sheldWidth: 50vw;
+    --sheldWidth: 60vw;
     /* 800px; */
     /*base variable calculated in rems*/
     --fontScale: 1;

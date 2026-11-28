@@ -1,0 +1,48 @@
+@media screen and (min-width: 1001px) {
+    :root {
+        --desktop-panel-gap: 8px;
+        --desktop-panel-min-width: 180px;
+        --desktop-panel-width: clamp(var(--desktop-panel-min-width), calc((100dvw - var(--sheldWidth) - 2px) / 2 - var(--desktop-panel-gap)), 420px);
+    }
+
+    #sheld {
+        padding-bottom: var(--desktop-panel-gap);
+    }
+
+    #chat {
+        scrollbar-gutter: stable;
+    }
+
+    #send_textarea {
+        padding: 8px 12px;
+    }
+
+    #send_textarea::placeholder {
+        text-align: left;
+    }
+
+    body:not(.movingUI) .fillLeft,
+    body:not(.movingUI) .fillRight {
+        top: calc(var(--topBarBlockSize) + 12px);
+        width: var(--desktop-panel-width);
+        min-width: var(--desktop-panel-min-width) !important;
+        max-height: calc(100dvh - var(--topBarBlockSize) - 20px);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px var(--black50a);
+    }
+
+    body:not(.movingUI) .fillLeft {
+        left: var(--desktop-panel-gap);
+        right: auto;
+    }
+
+    body:not(.movingUI) .fillRight {
+        left: auto;
+        right: var(--desktop-panel-gap);
+    }
+
+    body:not(.movingUI) .fillLeft.openDrawer,
+    body:not(.movingUI) .fillRight.openDrawer {
+        height: calc(100dvh - var(--topBarBlockSize) - 20px);
+    }
+}

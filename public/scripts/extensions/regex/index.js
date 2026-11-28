@@ -493,9 +493,9 @@ function setToggleAllIcon(allAreChecked) {
  * Sets the visibility of the bulk move buttons based on selected scripts.
  */
 function setMoveButtonsVisibility() {
-    const hasGlobalScripts = $('#saved_regex_scripts .regex-script-label:has(.regex_bulk_checkbox:checked)').length > 0;
-    const hasScopedScripts = $('#saved_scoped_scripts .regex-script-label:has(.regex_bulk_checkbox:checked)').length > 0;
-    const hasPresetScripts = $('#saved_preset_scripts .regex-script-label:has(.regex_bulk_checkbox:checked)').length > 0;
+    const hasGlobalScripts = $('#saved_regex_scripts .regex_bulk_checkbox:checked').length > 0;
+    const hasScopedScripts = $('#saved_scoped_scripts .regex_bulk_checkbox:checked').length > 0;
+    const hasPresetScripts = $('#saved_preset_scripts .regex_bulk_checkbox:checked').length > 0;
     $('#bulk_regex_move_to_global').toggle(hasScopedScripts || hasPresetScripts);
     $('#bulk_regex_move_to_scoped').toggle(hasGlobalScripts || hasPresetScripts);
     $('#bulk_regex_move_to_preset').toggle(hasGlobalScripts || hasScopedScripts);
@@ -1576,9 +1576,8 @@ function getScriptType(script) {
 
 function getSelectedScripts() {
     const scripts = getRegexScripts();
-    const selector = '#regex_container .regex-script-label:has(.regex_bulk_checkbox:checked)';
-    const selectedIds = Array.from(document.querySelectorAll(selector))
-        .map(e => e.getAttribute('id'))
+    const selectedIds = Array.from(document.querySelectorAll('#regex_container .regex_bulk_checkbox:checked'))
+        .map(e => e.closest('.regex-script-label')?.getAttribute('id'))
         .filter(id => id);
     return scripts.filter(script => selectedIds.includes(script.id));
 }

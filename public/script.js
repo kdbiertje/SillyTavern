@@ -1774,14 +1774,16 @@ export async function sendTextareaMessage() {
  *   3. `beforeRegex` extension hooks (see {@link MessageFormatter})
  *   4. Custom regex rules (`getRegexedString`)
  *   5. `afterRegex` extension hooks
- *   6. Markdown auto-fix (`fixMarkdown`)
- *   7. HTML tag encoding (`encode_tags`)
- *   8. Showdown Markdown → HTML conversion
- *   9. `afterMarkdown` extension hooks
- *  10. Name-prefix stripping (`allow_name2_display`)
- *  11. DOMPurify sanitization
+ *   6. Original style-tag encoding (`encodeStyleTags`)
+ *   7. Markdown auto-fix (`fixMarkdown`)
+ *   8. HTML tag encoding (`encode_tags`)
+ *   9. Showdown Markdown → HTML conversion
+ *  10. `afterMarkdown` extension hooks
+ *  11. Name-prefix stripping (`allow_name2_display`)
+ *  12. Remaining style-tag encoding and DOMPurify sanitization
+ *  13. Style decoding and selector sanitization
  *
- * All extension hooks run **before** DOMPurify (steps 3, 5, 9) so their
+ * All extension hooks run **before** DOMPurify (steps 3, 5, 10) so their
  * output is always sanitised.
  *
  * @param {string} mes - Raw message text.
@@ -1866,6 +1868,8 @@ export function messageFormatting(mes, ch_name, isSystem, isUser, messageId, san
             { ch_name, isSystem, isUser, messageId, isReasoning },
         );
     }
+
+    mes = encodeStyleTags(mes);
 
     if (power_user.auto_fix_generated_markdown) {
         mes = fixMarkdown(mes, true);

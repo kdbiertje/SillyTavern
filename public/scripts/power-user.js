@@ -50,7 +50,7 @@ import { tokenizers } from './tokenizers.js';
 import { BIAS_CACHE } from './logit-bias.js';
 import { renderTemplateAsync } from './templates.js';
 
-import { countOccurrences, debounce, delay, download, getFileText, getSanitizedFilename, getStringHash, isOdd, isTrueBoolean, onlyUnique, resetScrollHeight, shuffle, sortMoments, stringToRange, timestampToMoment } from './utils.js';
+import { clamp, countOccurrences, debounce, delay, download, getFileText, getSanitizedFilename, getStringHash, isOdd, isTrueBoolean, onlyUnique, resetScrollHeight, shuffle, sortMoments, stringToRange, timestampToMoment } from './utils.js';
 import { FILTER_TYPES } from './filters.js';
 import { PARSER_FLAG, SlashCommandParser } from './slash-commands/SlashCommandParser.js';
 import { SlashCommand } from './slash-commands/SlashCommand.js';
@@ -91,6 +91,9 @@ const defaultStoryString = '{{#if system}}{{system}}\n{{/if}}{{#if description}}
 const defaultExampleSeparator = '***';
 const defaultChatStart = '***';
 const defaultToastPosition = 'toast-top-center';
+const DEFAULT_CHAT_WIDTH = 60;
+const MIN_CHAT_WIDTH = 25;
+const MAX_CHAT_WIDTH = 100;
 
 const avatar_styles = {
     ROUND: 0,
@@ -141,7 +144,7 @@ export const power_user = {
     avatar_style: avatar_styles.ROUNDED,
     chat_display: chat_styles.BUBBLES,
     toastr_position: defaultToastPosition,
-    chat_width: 100,
+    chat_width: DEFAULT_CHAT_WIDTH,
     never_resize_avatars: false,
     show_card_avatar_urls: false,
     play_message_sound: false,
@@ -183,7 +186,7 @@ export const power_user = {
     auto_swipe_blacklist_threshold: 2,
     auto_scroll_chat_to_bottom: true,
     auto_fix_generated_markdown: true,
-    send_on_enter: send_on_enter_options.DISABLED,
+    send_on_enter: send_on_enter_options.AUTO,
     console_log_prompts: false,
     request_token_probabilities: false,
     show_group_chat_queue: false,
@@ -1081,7 +1084,21 @@ function applyToastrPosition() {
     $(`#toastr_position option[value="${power_user.toastr_position}"]`).prop('selected', true);
 }
 
+/**
+ * @param {unknown} value Configured chat width
+ * @returns {number} A finite chat width within the supported range
+ */
+function normalizeChatWidth(value) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+        return DEFAULT_CHAT_WIDTH;
+    }
+
+    return clamp(value, MIN_CHAT_WIDTH, MAX_CHAT_WIDTH);
+}
+
 function applyChatWidth(type) {
+    power_user.chat_width = normalizeChatWidth(power_user.chat_width);
+
     if (type === 'forced') {
         let r = document.documentElement;
         r.style.setProperty('--sheldWidth', `${power_user.chat_width}vw`);
@@ -1305,10 +1322,6 @@ function applyTheme(name) {
         {
             key: 'chat_width',
             action: () => {
-                // If chat width is not set, set it to 50
-                if (!power_user.chat_width) {
-                    power_user.chat_width = 50;
-                }
                 applyChatWidth('forced');
             },
         },
@@ -1622,9 +1635,7 @@ export async function loadPowerUserSettings(settings, data) {
         power_user.waifuMode = false;
     }
 
-    if (typeof power_user.chat_width !== 'number') {
-        power_user.chat_width = 50;
-    }
+    power_user.chat_width = normalizeChatWidth(power_user.chat_width);
 
     if (power_user.tokenizer === tokenizers.LEGACY) {
         power_user.tokenizer = tokenizers.GPT2;

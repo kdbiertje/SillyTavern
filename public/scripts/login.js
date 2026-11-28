@@ -225,7 +225,7 @@ function configureNormalLogin(userList) {
     $('#discreetLoginPrompt').hide();
     console.log(userList);
     for (const user of userList) {
-        const userBlock = $('<div></div>').addClass('userSelect');
+        const userBlock = $('<button></button>').attr('type', 'button').addClass('userSelect interactable');
         const avatarBlock = $('<div></div>').addClass('avatar');
         avatarBlock.append($('<img>').attr('src', user.avatar));
         userBlock.append(avatarBlock);

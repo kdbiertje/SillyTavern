@@ -514,7 +514,8 @@ export async function appendFileContent(message, messageText) {
 export function encodeStyleTags(text) {
     const styleRegex = /<style>(.+?)<\/style>/gims;
     return text.replaceAll(styleRegex, (_, match) => {
-        return `<custom-style>${encodeURIComponent(match)}</custom-style>`;
+        const encoded = encodeURIComponent(match).replace(/[!'()*~_-]/g, character => `%${character.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')}`);
+        return `<custom-style>${encoded}</custom-style>`;
     });
 }
 

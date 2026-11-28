@@ -122,10 +122,15 @@
         "start:global": "node server.js --global",
         "start:no-csrf": "node server.js --disableCsrf",
         "plugins:update": "node plugins update",
-        "plugins:install": "node plugins install"
+        "plugins:install": "node plugins install",
+        "lint": "eslint ."
     },
     "bin": {
         "sillytavern": "./src/server-global.js"
     },
-    "main": "server.js"
+    "main": "server.js",
+    "devDependencies": {
+        "@eslint/js": "9.39.2",
+        "eslint": "9.39.2"
+    }
 }
